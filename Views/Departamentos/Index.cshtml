@@ -1,0 +1,53 @@
+﻿@model IEnumerable<GestionEmpleados.Models.Departamento>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.nombre)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ubicacion)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.jefe_departamento)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.extension)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.nombre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ubicacion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.jefe_departamento)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.extension)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.departamento_id">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.departamento_id">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.departamento_id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
